@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГКУ МО ЦБ МО — Практика</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Государственное казенное учреждение Московской области «Централизованная бухгалтерия Московской области»</h1>
+    </header>
+
+    <div class="font-selector">
+    <h3>Выберите шрифт:</h3>
+        <button class="font-btn active" data-font="default">Стандартный</button>
+        <button class="font-btn" data-font="open-sans">Open Sans</button>
+        <button class="font-btn" data-font="roboto">Roboto</button>
+        <button class="font-btn" data-font="montserrat">Montserrat</button>
+        <button class="font-btn" data-font="lato">Lato</button>
+        <button class="font-btn" data-font="noto-sans">Noto Sans</button>
+    </div>
+
+
+    <main>
+        <section class="organization-info">
+            <h2>ГКУ МО «ЦБ МО»</h2>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Основная информация</h3>
+                    <p>Государственное казённое учреждение Московской области, обеспечивающее централизованное ведение бухгалтерского учёта.</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Сфера деятельности</h3>
+                    <p>Бухгалтерский и налоговый учёт для государственных учреждений Московской области.</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Основные функции</h3>
+                    <ul>
+                        <li>Ведение бухгалтерского учёта</li>
+                        <li>Формирование отчётности</li>
+                        <li>Налоговый учёт</li>
+                        <li>Финансовый контроль</li>
+                    </ul>
+                </div>
+
+                <div class="info-item">
+                    <h3>Официальный сайт</h3>
+                    <p><a href="https://cbmo.mosreg.ru/" target="_blank">cbmo.mosreg.ru</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+
+    </footer>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fontButtons = document.querySelectorAll('.font-btn');
+    const body = document.body;
+
+    // Обработчик клика для каждой кнопки
+    fontButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Убираем активный класс у всех кнопок
+            fontButtons.forEach(btn => btn.classList.remove('active'));
+
+            // Добавляем активный класс текущей кнопке
+            this.classList.add('active');
+
+            // Получаем значение шрифта из data-атрибута
+            const fontName = this.getAttribute('data-font');
+
+            // Удаляем все классы шрифтов у body
+            body.className = '';
+
+            // Добавляем новый класс шрифта
+            if (fontName !== 'default') {
+                body.classList.add(fontName);
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
